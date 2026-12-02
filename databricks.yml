@@ -33,35 +33,49 @@ targets:
     mode: development
     default: true
     presets:
-      name_prefix: '[testing_${workspace.current_user.short_name}] '
+      name_prefix: '[dev_${workspace.current_user.short_name}] '
     workspace:
       host: https://dbc-fa36786e-332a.cloud.databricks.com
-      root_path: /Workspace/Users/jm.perales.pontes@gmail.com/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/jm.perales.pontes@gmail.com/.bundle/${bundle.name}/${bundle.target}
 
   test:
     mode: production
     workspace:
       host: https://dbc-fa36786e-332a.cloud.databricks.com
-      # We explicitly deploy to /Workspace/Users/jm.perales.pontes@gmail.com to make sure we only have a single copy.
-      root_path: /Workspace/Users/jm.perales.pontes@gmail.com/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog:
         default: "citibike_test"
 
+    presets:
+      name_prefix: 'test_'
+
     permissions:
-      - user_name: jm.perales.pontes@gmail.com
+      - service_principal_name: 0c9fa05e-803a-4039-a1e1-959ac90cc672
         level: CAN_MANAGE
+      - group_name: users
+        level: CAN_MANAGE
+
+    run_as:
+      service_principal_name: 0c9fa05e-803a-4039-a1e1-959ac90cc672
 
   prod:
     mode: production
     workspace:
       host: https://dbc-fa36786e-332a.cloud.databricks.com
-      # We explicitly deploy to /Workspace/Users/jm.perales.pontes@gmail.com to make sure we only have a single copy.
-      root_path: /Workspace/Users/jm.perales.pontes@gmail.com/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog:
         default: "citibike_prod"
 
+    presets:
+      name_prefix: 'prod_'
+
     permissions:
-      - user_name: jm.perales.pontes@gmail.com
+      - service_principal_name: c1e2b5ed-84fc-4ae6-9b4d-5546bb892b55
         level: CAN_MANAGE
+      - group_name: users
+        level: CAN_MANAGE
+
+    run_as:
+      service_principal_name: c1e2b5ed-84fc-4ae6-9b4d-5546bb892b55
