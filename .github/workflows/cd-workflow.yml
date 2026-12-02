@@ -47,8 +47,9 @@ jobs:
 
   cd-deploy-prod:
     name: Deploy to PROD
+    needs: cd-deploy-test
     runs-on: ubuntu-latest
-    environment: test
+    environment: prod
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
